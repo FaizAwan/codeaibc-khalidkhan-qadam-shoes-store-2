@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qadam Shoes Store — Har Qadam, Full Speed</title>
+<meta name="description" content="Qadam Shoes Store — running, sports aur casual shoes. Rang aur size live chunein, WhatsApp par order karein. Sample website.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--lime:#c6f542;--ink:#0d0f0a;--panel:#171a12;--white:#f4f7ec;--orange:#ff6b1a}
+html{scroll-behavior:smooth}
+body{font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;background:var(--ink);color:var(--white);overflow-x:hidden}
+p,li,label,input,select,textarea,.normal{font-family:"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.sample{background:var(--lime);color:var(--ink);text-align:center;font-family:Arial,sans-serif;font-weight:700;font-size:.82rem;padding:.5rem 1rem;letter-spacing:.06em}
+header{position:sticky;top:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:.8rem 4vw;background:rgba(13,15,10,.93);backdrop-filter:blur(8px);border-bottom:3px solid var(--lime)}
+.logo{font-size:1.55rem;font-style:italic;letter-spacing:.02em;text-transform:uppercase}
+.logo span{color:var(--lime)}
+nav{display:flex;gap:1.5rem;font-family:Arial,sans-serif;font-weight:700;font-size:.92rem;text-transform:uppercase;letter-spacing:.08em}
+nav a:hover{color:var(--lime)}
+.head-btn{background:var(--lime);color:var(--ink);padding:.65rem 1.3rem;font-weight:900;text-transform:uppercase;transform:skewX(-10deg);transition:transform .2s;font-size:.9rem}
+.head-btn:hover{transform:skewX(-10deg) translateY(-2px)}
+/* HERO */
+.hero{position:relative;padding:3.6rem 4vw 5rem;overflow:hidden;background:
+ repeating-linear-gradient(115deg,transparent 0 90px,rgba(198,245,66,.05) 90px 92px),
+ radial-gradient(800px 460px at 82% 30%,rgba(198,245,66,.20),transparent 62%),var(--ink)}
+.hero .speed{position:absolute;top:8%;left:-4%;font-size:clamp(4.5rem,14vw,11rem);font-style:italic;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgba(198,245,66,.20);white-space:nowrap;line-height:1;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:.95fr 1.05fr;gap:2rem;align-items:center;margin-top:3.4rem}
+.hero h1{font-size:clamp(2.7rem,6.4vw,5rem);line-height:.98;text-transform:uppercase;font-style:italic}
+.hero h1 em{color:var(--lime);display:block}
+.hero p{margin:1.2rem 0 1.7rem;font-size:1.08rem;line-height:1.7;color:#d6dec4;max-width:30rem}
+.btn{display:inline-block;padding:1rem 2rem;background:var(--lime);color:var(--ink);font-weight:900;text-transform:uppercase;letter-spacing:.05em;transform:skewX(-10deg);border:none;cursor:pointer;font-family:inherit;font-size:1rem;transition:transform .2s,box-shadow .2s;box-shadow:8px 8px 0 rgba(198,245,66,.25)}
+.btn:hover{transform:skewX(-10deg) translate(-2px,-3px);box-shadow:12px 12px 0 rgba(198,245,66,.35)}
+.btn-dark{background:transparent;color:var(--lime);border:2.5px solid var(--lime);box-shadow:none;margin-left:.8rem}
+.hero-stats{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.9rem}
+.hchip{border:2px solid rgba(198,245,66,.55);color:var(--lime);padding:.5rem 1rem;font-family:Arial,sans-serif;font-weight:700;font-size:.86rem;transform:skewX(-10deg);animation:floaty 3.2s ease-in-out infinite}
+.hchip:nth-child(2){animation-delay:.5s}.hchip:nth-child(3){animation-delay:1s}
+@keyframes floaty{0%,100%{transform:skewX(-10deg) translateY(0)}50%{transform:skewX(-10deg) translateY(-7px)}}
+.shoe-stage{position:relative;text-align:center}
+.shoe-ring{position:absolute;inset:6% 4%;border:3px dashed rgba(198,245,66,.4);border-radius:50%;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-shoe{position:relative;width:min(560px,92vw);filter:drop-shadow(0 36px 34px rgba(0,0,0,.65));animation:runBob 1.15s ease-in-out infinite}
+@keyframes runBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-20px) rotate(2deg)}}
+.ground{height:8px;margin:-6px auto 0;width:78%;background:repeating-linear-gradient(90deg,var(--lime) 0 46px,transparent 46px 78px);animation:groundMove .55s linear infinite;border-radius:4px}
+@keyframes groundMove{to{background-position-x:-78px}}
+.shoe-name{margin-top:1.4rem;font-size:1.5rem;font-style:italic;text-transform:uppercase}
+.shoe-price{color:var(--lime);font-size:1.9rem;margin-top:.2rem}
+/* marquee */
+.marquee{background:var(--lime);color:var(--ink);overflow:hidden;padding:.65rem 0;transform:rotate(-1.4deg) scale(1.03)}
+.marquee-track{display:flex;gap:2.6rem;white-space:nowrap;width:max-content;animation:scrollX 16s linear infinite;text-transform:uppercase;font-style:italic}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+section{padding:4.4rem 4vw}
+.sec-head{margin-bottom:2.1rem}
+.sec-head .tag{color:var(--lime);letter-spacing:.28em;text-transform:uppercase;font-family:Arial,sans-serif;font-weight:700;font-size:.8rem}
+.sec-head h2{font-size:clamp(2rem,5vw,3.3rem);text-transform:uppercase;font-style:italic;margin:.4rem 0 .5rem}
+.sec-head p{color:#c9d4ae;line-height:1.7;max-width:38rem;font-size:1.03rem}
+/* PICKER */
+.picker{display:grid;grid-template-columns:1.1fr .9fr;gap:2.2rem;align-items:start}
+.stage-card{background:linear-gradient(155deg,#1e2415,#12150d);border:2px solid rgba(198,245,66,.35);border-radius:26px;padding:2rem 1.4rem;text-align:center;position:relative;overflow:hidden}
+.stage-card::before{content:"QADAM";position:absolute;top:.4rem;left:50%;transform:translateX(-50%);font-size:4.6rem;font-style:italic;color:rgba(198,245,66,.09);letter-spacing:.1em}
+.stage-shoe{position:relative;width:min(480px,88vw);transition:transform .3s}
+.stage-card:hover .stage-shoe{transform:rotate(-4deg) scale(1.04)}
+.panel{background:var(--panel);border:2px solid rgba(244,247,236,.12);border-radius:26px;padding:1.8rem}
+.panel h3{text-transform:uppercase;font-style:italic;margin-bottom:.9rem;color:var(--lime)}
+.models{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1.7rem}
+.model{background:#101208;border:2px solid rgba(244,247,236,.16);color:var(--white);border-radius:16px;padding:.95rem;text-align:left;cursor:pointer;font-family:Arial,sans-serif;transition:all .18s;min-height:66px}
+.model b{display:block;font-size:1rem}.model small{color:#aebc8d}
+.model:hover{transform:translateY(-3px)}
+.model.on{border-color:var(--lime);background:rgba(198,245,66,.12)}
+.swatches{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.7rem}
+.swatch{width:56px;height:56px;border-radius:50%;border:3px solid rgba(255,255,255,.25);cursor:pointer;transition:transform .18s,border-color .18s;position:relative}
+.swatch:hover{transform:scale(1.14)}
+.swatch.on{border-color:var(--lime);transform:scale(1.14);box-shadow:0 0 0 4px rgba(198,245,66,.3)}
+.sizes{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1.7rem}
+.size-btn{width:58px;height:54px;border-radius:14px;border:2px solid rgba(244,247,236,.22);background:#101208;color:var(--white);font-family:Arial,sans-serif;font-weight:800;font-size:1.02rem;cursor:pointer;transition:all .16s}
+.size-btn:hover{transform:translateY(-3px);border-color:var(--lime)}
+.size-btn.on{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.live-line{font-family:Arial,sans-serif;color:#d6dec4;line-height:1.65;margin-bottom:1.1rem}
+.live-price{font-size:2.2rem;color:var(--lime);font-style:italic}
+/* COLLECTION */
+.filters{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.fbtn{padding:.68rem 1.35rem;border:2px solid rgba(198,245,66,.6);background:transparent;color:var(--lime);border-radius:999px;font-family:Arial,sans-serif;font-weight:700;cursor:pointer;transition:all .18s;min-height:48px}
+.fbtn:hover{transform:translateY(-2px)}
+.fbtn.on{background:var(--lime);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.card{background:linear-gradient(160deg,#1b2013,#11140c);border:2px solid rgba(244,247,236,.1);border-radius:22px;padding:1.5rem;cursor:pointer;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-8px) rotate(-1deg);border-color:var(--lime)}
+.card svg{width:100%;height:auto}
+.card h3{text-transform:uppercase;font-style:italic;margin:.8rem 0 .3rem}
+.card p{color:#aebc8d;font-size:.92rem;line-height:1.55}
+.card .pr{color:var(--lime);font-size:1.4rem;margin-top:.8rem;font-style:italic}
+/* ORDER */
+.order-wrap{display:grid;grid-template-columns:1fr 400px;gap:2.2rem;align-items:start}
+form.panel label{display:block;font-weight:700;margin:1rem 0 .35rem}
+form.panel input,form.panel select,form.panel textarea{width:100%;padding:.88rem 1rem;border-radius:12px;border:2px solid rgba(244,247,236,.18);background:#0d0f0a;color:var(--white);font-size:1rem}
+form.panel input:focus,form.panel select:focus,form.panel textarea:focus{outline:2px solid var(--lime)}
+.slip{background:var(--lime);color:var(--ink);border-radius:22px;padding:1.8rem;position:sticky;top:96px;transform:rotate(-.6deg);box-shadow:14px 14px 0 rgba(198,245,66,.22)}
+.slip h3{text-transform:uppercase;font-style:italic;text-align:center;border-bottom:2.5px dashed rgba(13,15,10,.5);padding-bottom:.8rem;margin-bottom:1rem}
+.slip .row{display:flex;justify-content:space-between;gap:1rem;padding:.42rem 0;font-family:Arial,sans-serif;font-size:.98rem}
+.slip .total{border-top:2.5px dashed rgba(13,15,10,.5);margin-top:.8rem;padding-top:.9rem;font-size:1.45rem}
+.slip .pay{font-family:Arial,sans-serif;font-size:.86rem;margin-top:.8rem;line-height:1.6;color:#333d1c}
+.wa-btn{width:100%;margin-top:1.1rem;background:var(--ink);color:var(--lime);border:none;padding:1.05rem;border-radius:14px;font-family:inherit;font-size:1.02rem;font-weight:900;text-transform:uppercase;cursor:pointer;transition:transform .2s}
+.wa-btn:hover{transform:scale(1.02)}
+footer{padding:2.3rem 4vw;border-top:3px solid var(--lime);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:#aebc8d;font-family:Arial,sans-serif;font-size:.93rem}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:920px){
+nav{display:none}
+.hero-grid,.picker,.order-wrap{grid-template-columns:1fr}
+.slip{position:static}
+.btn-dark{margin-left:0;margin-top:.8rem}
+section{padding:3.2rem 4vw}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="sample">SAMPLE WEBSITE — Models aur qeematein sample hain, asal qeematein dukaan se confirm karein.</div>
+<header>
+  <a class="logo" href="#">Qadam <span>Shoes</span></a>
+  <nav><a href="#picker">Apna Shoe</a><a href="#collection">Collection</a><a href="#order">Order</a></nav>
+  <a class="head-btn" href="#order">Order Karein</a>
+</header>
+
+<div class="hero">
+  <div class="speed" aria-hidden="true">RUN FAST • RUN FAST</div>
+  <div class="hero-grid">
+    <div>
+      <h1>Har Qadam,<em>Full Speed!</em></h1>
+      <p>Running, sports aur casual shoes — halke, mazboot aur style se bharpoor. Apna model, rang aur size khud chunein, shoe aapke samne rang badlega.</p>
+      <a class="btn" href="#picker">👟 Apna Shoe Banao</a>
+      <a class="btn btn-dark" href="#collection">Collection</a>
+      <div class="hero-stats">
+        <span class="hchip">⚡ Halka Sole</span><span class="hchip">🦶 Comfort Fit</span><span class="hchip">🛵 Home Delivery</span>
+      </div>
+    </div>
+    <div class="shoe-stage">
+      <div class="shoe-ring"></div>
+      <div id="heroShoe"></div>
+      <div class="ground"></div>
+      <div class="shoe-name" id="heroShoeName"></div>
+      <div class="shoe-price" id="heroShoePrice"></div>
+    </div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<section id="picker">
+  <div class="sec-head reveal">
+    <div class="tag">Shoe Picker</div>
+    <h2>Rang + Size = Aapka Shoe</h2>
+    <p>Model chunein, rang par click karein — shoe foran usi rang ka ho jayega. Phir apna size (UK) select karke order slip mein dalein.</p>
+  </div>
+  <div class="picker">
+    <div class="stage-card reveal">
+      <div id="stageShoe"></div>
+      <div class="ground"></div>
+      <div class="shoe-name" id="stageName"></div>
+      <div class="live-line" id="stageLine"></div>
+    </div>
+    <div class="panel reveal">
+      <h3>1️⃣ Model</h3>
+      <div class="models" id="modelOpts"></div>
+      <h3>2️⃣ Rang</h3>
+      <div class="swatches" id="swatches"></div>
+      <h3>3️⃣ Size (UK)</h3>
+      <div class="sizes" id="sizeOpts"></div>
+      <div class="live-price" id="livePrice">Rs 0</div>
+      <p class="live-line" id="liveLine"></p>
+      <a class="btn" href="#order">Order Slip Mein Dalein ↓</a>
+    </div>
+  </div>
+</section>
+
+<section id="collection" style="background:#11140c">
+  <div class="sec-head reveal">
+    <div class="tag">Collection</div>
+    <h2>Sab Models</h2>
+    <p>Category se filter karein. Kisi shoe par click karein — woh picker mein khul jayega, phir rang aur size aapki marzi.</p>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="order">
+  <div class="sec-head reveal">
+    <div class="tag">Order</div>
+    <h2>Order Mukammal Karein</h2>
+    <p>Slip mein aapka chuna hua shoe, rang aur size hoga. Tafseel likh kar WhatsApp par bhej dein.</p>
+  </div>
+  <div class="order-wrap">
+    <form class="panel reveal">
+      <label for="fName">Aapka Naam *</label>
+      <input id="fName" required placeholder="Misal: Bilal Ahmed" autocomplete="name">
+      <label for="fPhone">Mobile Number *</label>
+      <input id="fPhone" required placeholder="03xx xxxxxxx" inputmode="tel" autocomplete="tel">
+      <label for="fAddr">Delivery Pata *</label>
+      <textarea id="fAddr" rows="2" required placeholder="Ghar / gali / mohalla / sheher"></textarea>
+      <label for="fQty">Quantity</label>
+      <select id="fQty"><option value="1">1 joda</option><option value="2">2 joday</option><option value="3">3 joday</option></select>
+      <label for="fPay">Payment Tareeqa</label>
+      <select id="fPay"><option>Cash on Delivery</option><option>JazzCash</option><option>Easypaisa</option></select>
+    </form>
+    <div class="slip reveal">
+      <h3>👟 Order Slip</h3>
+      <div id="slipRows"></div>
+      <div class="row total"><span>Total</span><b id="slipTotal">Rs 0</b></div>
+      <p class="pay">💵 Cash on Delivery &nbsp;•&nbsp; 📱 JazzCash &nbsp;•&nbsp; 📱 Easypaisa<br>Size tabdeeli ki sahulat dukaan ki policy ke mutabiq. Sample qeematein.</p>
+      <button class="wa-btn" id="waBtn">💬 WhatsApp Par Order Bhejein</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>👟 <b id="footName">Qadam Shoes Store</b> — Sample website</span>
+  <span>Order: <a href="https://wa.me/923058545286" target="_blank" rel="noopener">0305 8545286</a></span>
+</footer>
+
+<script>
+/* ================= CLIENT SETTINGS / CONFIG =================
+   Sirf yahan se badlein: business naam, WhatsApp number,
+   models, rang, sizes aur qeematein.                          */
+const CONFIG = {
+  businessName: "Qadam Shoes Store",
+  whatsapp: "923058545286",
+  sizes: [6,7,8,9,10,11],
+  colours: [
+    { name:"Lime Blast",  main:"#c6f542", accent:"#0d0f0a" },
+    { name:"Fire Red",    main:"#e63b2e", accent:"#ffffff" },
+    { name:"Ocean Blue",  main:"#1f6fd6", accent:"#ffffff" },
+    { name:"Jet Black",   main:"#232323", accent:"#c6f542" },
+    { name:"Sunset Orange",main:"#ff6b1a",accent:"#ffffff" },
+    { name:"Royal Purple",main:"#7b2d8b", accent:"#ffffff" }
+  ],
+  models: [
+    { name:"Velocity Runner", cat:"Running", price:6499, desc:"Halka mesh upper, naram foam sole — roz ki running ke liye." },
+    { name:"Court King",      cat:"Sports",  price:5499, desc:"Mazboot grip aur ankle support — cricket/football dono ke liye." },
+    { name:"Street Walker",   cat:"Casual",  price:4499, desc:"Roz marra style, aramdeh cushion — college aur office dono." },
+    { name:"Trail Beast",     cat:"Running", price:7499, desc:"Rough raston ke liye gehri grip aur sakht sole." },
+    { name:"Flex Knit",       cat:"Casual",  price:3999, desc:"Moze jaisa naram knit, bina lace ke asaan pehnaava." },
+    { name:"Power Smash",     cat:"Sports",  price:5999, desc:"Badminton/tennis court ke liye tez side movement grip." }
+  ]
+};
+/* =================== CONFIG KHATAM =================== */
+
+const rs = n => "Rs " + n.toLocaleString("en-PK");
+const state = { model: CONFIG.models[0], colour: CONFIG.colours[0], size: 9, filter: "Sab" };
+
+document.getElementById("footName").textContent = CONFIG.businessName;
+
+/* shoe SVG — rang live badalta hai */
+function shoeSVG(colour, cls){
+  return `<svg class="${cls}" viewBox="0 0 560 300" role="img" aria-label="Sports shoe">
+    <path d="M40 218 q120 14 250 10 l196 -6 q40 -2 38 22 q-2 22 -44 24 l-420 8 q-34 0 -34 -26 q0 -26 14 -32Z" fill="#f4f7ec"/>
+    <path d="M40 240 l484 -8" stroke="${colour.main}" stroke-width="9"/>
+    <path d="M58 216 q6 -58 66 -84 l96 -52 q26 -14 48 4 l66 54 q60 44 150 62 q34 7 30 26 q-4 16 -44 18 l-392 6 q-24 0 -20 -34Z" fill="${colour.main}"/>
+    <path d="M58 216 q6 -58 66 -84 l40 -22 q-6 66 22 140 l-108 2 q-24 0 -20 -36Z" fill="rgba(0,0,0,.22)"/>
+    <path d="M220 84 l66 54 q60 44 150 62 q34 7 30 26 q-4 16 -44 18 l-120 2 q-40 -84 -82 -162Z" fill="rgba(255,255,255,.20)"/>
+    <path d="M196 118 l58 34 M216 100 l58 34 M238 86 l56 32" stroke="${colour.accent}" stroke-width="11" stroke-linecap="round"/>
+    <path d="M120 196 q90 -34 190 -26 q-70 30 -150 44 q-34 6 -40 -18Z" fill="${colour.accent}" opacity=".9"/>
+    <circle cx="452" cy="196" r="13" fill="${colour.accent}"/>
+  </svg>`;
+}
+
+/* marquee */
+const words = ["Run Fast","Har Qadam","Comfort Fit","Cash on Delivery","JazzCash","Easypaisa","Naye Models"];
+document.getElementById("marqueeTrack").innerHTML =
+  [...words,...words].map(w=>`<span>👟 ${w}</span>`).join("");
+
+function qty(){ return +document.getElementById("fQty").value; }
+
+function update(){
+  document.getElementById("heroShoe").innerHTML = shoeSVG(state.colour, "hero-shoe");
+  document.getElementById("heroShoeName").textContent = state.model.name;
+  document.getElementById("heroShoePrice").textContent = rs(state.model.price);
+  document.getElementById("stageShoe").innerHTML = shoeSVG(state.colour, "stage-shoe");
+  document.getElementById("stageName").textContent = state.model.name;
+  document.getElementById("stageLine").textContent =
+    state.model.desc + " Rang: " + state.colour.name + " • Size UK " + state.size;
+  document.getElementById("livePrice").textContent = rs(state.model.price);
+  document.getElementById("liveLine").textContent =
+    state.model.name + " — " + state.colour.name + ", UK " + state.size + " (" + state.model.cat + ")";
+  /* options states */
+  document.querySelectorAll("#modelOpts .model").forEach((b,i)=>
+    b.classList.toggle("on", CONFIG.models[i]===state.model));
+  document.querySelectorAll("#swatches .swatch").forEach((b,i)=>
+    b.classList.toggle("on", CONFIG.colours[i]===state.colour));
+  document.querySelectorAll("#sizeOpts .size-btn").forEach((b,i)=>
+    b.classList.toggle("on", CONFIG.sizes[i]===state.size));
+  /* slip */
+  const total = state.model.price * qty();
+  document.getElementById("slipRows").innerHTML = [
+    ["Model", state.model.name],
+    ["Category", state.model.cat],
+    ["Rang", state.colour.name],
+    ["Size", "UK " + state.size],
+    ["Qeemat (fi joda)", rs(state.model.price)],
+    ["Quantity", qty() + " joda"]
+  ].map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");
+  document.getElementById("slipTotal").textContent = rs(total);
+  state.total = total;
+}
+
+/* picker controls */
+document.getElementById("modelOpts").innerHTML = CONFIG.models.map((m,i)=>
+  `<button type="button" class="model" data-i="${i}"><b>${m.name}</b><small>${m.cat} • ${rs(m.price)}</small></button>`).join("");
+document.querySelectorAll("#modelOpts .model").forEach(b=>b.addEventListener("click",()=>{
+  state.model = CONFIG.models[+b.dataset.i]; update();
+}));
+document.getElementById("swatches").innerHTML = CONFIG.colours.map((c,i)=>
+  `<button type="button" class="swatch" data-i="${i}" title="${c.name}" aria-label="${c.name}" style="background:linear-gradient(135deg,${c.main} 55%,${c.accent} 55%)"></button>`).join("");
+document.querySelectorAll("#swatches .swatch").forEach(b=>b.addEventListener("click",()=>{
+  state.colour = CONFIG.colours[+b.dataset.i]; update();
+}));
+document.getElementById("sizeOpts").innerHTML = CONFIG.sizes.map((s,i)=>
+  `<button type="button" class="size-btn" data-i="${i}">${s}</button>`).join("");
+document.querySelectorAll("#sizeOpts .size-btn").forEach(b=>b.addEventListener("click",()=>{
+  state.size = CONFIG.sizes[+b.dataset.i]; update();
+}));
+document.getElementById("fQty").addEventListener("change", update);
+
+/* collection */
+function renderCollection(){
+  const cats = ["Sab", ...new Set(CONFIG.models.map(m=>m.cat))];
+  document.getElementById("filters").innerHTML = cats.map(c=>
+    `<button class="fbtn ${c===state.filter?'on':''}" data-c="${c}">${c}</button>`).join("");
+  document.querySelectorAll("#filters .fbtn").forEach(b=>b.addEventListener("click",()=>{
+    state.filter = b.dataset.c; renderCollection();
+  }));
+  const list = CONFIG.models.filter(m=>state.filter==="Sab" || m.cat===state.filter);
+  document.getElementById("grid").innerHTML = list.map(m=>{
+    const i = CONFIG.models.indexOf(m);
+    const col = CONFIG.colours[i % CONFIG.colours.length];
+    return `<article class="card" data-i="${i}" tabindex="0" role="button" aria-label="${m.name} picker mein kholein">
+      ${shoeSVG(col,"")}
+      <h3>${m.name}</h3><p>${m.cat} — ${m.desc}</p>
+      <div class="pr">${rs(m.price)}</div></article>`;
+  }).join("");
+  document.querySelectorAll("#grid .card").forEach(c=>{
+    const pick = ()=>{
+      state.model = CONFIG.models[+c.dataset.i];
+      state.colour = CONFIG.colours[+c.dataset.i % CONFIG.colours.length];
+      update();
+      document.getElementById("picker").scrollIntoView({behavior:"smooth"});
+    };
+    c.addEventListener("click", pick);
+    c.addEventListener("keydown", e=>{ if(e.key==="Enter") pick(); });
+  });
+}
+
+/* reveal */
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.1});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* WhatsApp */
+document.getElementById("waBtn").addEventListener("click",()=>{
+  const name = document.getElementById("fName").value.trim();
+  const phone = document.getElementById("fPhone").value.trim();
+  const addr = document.getElementById("fAddr").value.trim();
+  if(!name || !phone || !addr){ alert("Meherbani karke naam, mobile number aur pata lazmi likhein."); return; }
+  const lines = [
+    "Assalam-o-Alaikum! " + CONFIG.businessName + " se order:", "",
+    "👟 Model: " + state.model.name + " (" + state.model.cat + ")",
+    "🎨 Rang: " + state.colour.name,
+    "📏 Size: UK " + state.size,
+    "Quantity: " + qty() + " joda",
+    "", "💰 Total: " + rs(state.total),
+    "Payment: " + document.getElementById("fPay").value,
+    "", "Naam: " + name, "Mobile: " + phone, "Pata: " + addr
+  ];
+  window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+});
+
+renderCollection();
+update();
+</script>
+</body>
+</html>
